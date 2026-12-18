@@ -63,5 +63,6 @@ Exact evidence and remaining manual/platform gates are in [the dated release evi
 
 - [x] Synchronized product version, Windows project, Desktop inheritance, packaging, installer, README, agent files, guides and security policy. Reviewed both GitHub workflows and the pull request template. The existing final dispatch reads global.json.
 - [x] Recorded initial validation and remaining manual checks in [release evidence](release-evidence.md). Confirmed patched runtime advisory results.
-- [ ] Record all regression checks, dependency and secret scans, clean commit, hosted workflow, package inventories, annotated tag and installed version.
+- [x] All eight hosted jobs passed at `ec64b26`. Local regressions, dependency and secret scans, clean source, archive inventories, annotated tag and Windows upgrade were verified. See [the dated record](release-evidence.md#2026-12-18--045-final-builds-and-windows-upgrade).
+- [x] Prepared the prerelease draft, verified all ten stored assets and checked GitHub Markdown rendering for the README and release notes.
 - [ ] Sign the combined update manifest with the established offline key, verify it and publish the preview. Verify anonymous downloads, hashes, signature, tag and rendered documentation before activating direct links.

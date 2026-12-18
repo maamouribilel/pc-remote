@@ -6,7 +6,7 @@ The new scroll buttons, zoom shortcuts, touchpad-only view and local QR scanner 
 
 On Windows the updated Release build passed with zero warnings or errors. Default (277), security (311), pairing (319) and lifecycle (284) checks passed. [Browser and adapter evidence](development.md#2026-12-18--045-remote-controls) uses recording adapters and simulated QR camera input. Hardware camera use, native browser zoom, phone/LAN acceptance, clean-account installation, native player and power execution, macOS Intel, and real Ubuntu GNOME X11/Wayland remain pending.
 
-The final workflow, artifact verification and local installation will be recorded separately. Publication requires the offline signature from the existing production key and verification of the public downloads. The key was unavailable on this Windows PC during preparation.
+See [final builds and installation](#2026-12-18--045-final-builds-and-windows-upgrade) below. Publication requires the offline signature from the existing production key and verification of the public downloads. The key was unavailable on this Windows PC during preparation.
 
 ## Version 0.4.4 — Nuvio Desktop and security servicing, 2026-11-17 (preparation)
 
@@ -1085,3 +1085,32 @@ Verified draft asset inventory (these are not yet public download claims):
 | `SHA256SUMS.txt` | 791 | `29830a89999420bd8e1dac1133d9099163f1bf5d282a3b38b56e106719bd62cf` |
 
 | `update.json` | 1,418 | `df6abbabb9488f20709626d681cbb4fdfbc90271642bf7143da74b43b7a78a1a` |
+
+## 2026-12-18 · 0.4.5 final builds and Windows upgrade
+
+The annotated [v0.4.5 tag](https://github.com/maamouribilel/pc-remote/tree/v0.4.5) resolves to [ec64b26c854b05853ff7840beffd66d70e3bec13](https://github.com/maamouribilel/pc-remote/commit/ec64b26c854b05853ff7840beffd66d70e3bec13). The [final workflow](https://github.com/maamouribilel/pc-remote/actions/runs/50302626993) passed all eight jobs. The hosted macOS runners initially lacked capacity. Both packaging jobs passed on retry at the same revision. Release documentation passed on the source commit.
+
+- Local Release build passed with zero warnings or errors. Windows checks passed for default (277), security (311), pairing (319), lifecycle (284) and PC features (306). Portable (397), desktop (101), Mac adapter (71) and Linux adapter (97) checks also passed.
+- Edge loopback checks passed for 19 math tests, eight connection, gesture and Air tests, and seven capability and compatibility tests. The isolated browser fixture used its test-only TLS bypass. Separate strict TLS checks validated the trusted chain and hostname and rejected an incorrect name and untrusted root. The update-manifest tool passed its disposable-key self-test.
+- npm, NuGet and runtime advisory checks passed. Gitleaks reported no findings for the committed source tree or extracted Windows, macOS and Linux payloads.
+- The workflow ZIP digests and platform checksums matched. Verified the Windows ZIP (649 files) and .NET 10.0.16 runtime, both Mac inventories (480 files each) including public signature metadata, and Ubuntu inventory (479 files). Checked the Unix architecture, final build flags and clean source revision against the tag. Combined the eight asset hashes and generated the five-download update manifest.
+- Installed the verified Windows CI installer over 0.4.4 on an existing account. Setup returned 0 and relaunched the companion. All 649 files matched the final Windows ZIP. The root, public certificate, remembered devices, pointer, launcher and media settings retained their hashes. The login setting stayed unchanged. The installed companion owned the HTTPS listener and served the new controls, JS and CSS under strict hostname and retained-root verification.
+
+These are existing-account installer and recording results. They do not establish installed in-app update acceptance, actual browser zoom and camera permission on phones, native Nuvio playback, macOS Intel or Ubuntu GNOME hardware acceptance, clean-account setup, reboot, uninstall or physical power execution.
+
+### Verified 0.4.5 draft assets
+
+| Asset | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `PCRemote-0.4.5-linux-x64-manifest.json` | 52,173 | `0f7aaf7df595693c70428a791dd82342c416c1bccb8d6168d3e3dbbf2e4799cd` |
+| `PCRemote-0.4.5-linux-x64.tar.gz` | 63,793,102 | `58046ac69be3be63bde51f12537fd6397b261499439bf6f25441635c241ee4d4` |
+| `PCRemote-0.4.5-osx-arm64-manifest.json` | 111,750 | `56886412d47ce40b69424c96771dec196812538c30239dda192f857063e46715` |
+| `PCRemote-0.4.5-osx-arm64.zip` | 63,924,718 | `715cfc21ff60033b117681623b57569b484c24ef51ff434cdf8895203b4cd003` |
+| `PCRemote-0.4.5-osx-x64-manifest.json` | 111,748 | `31c706dd6fd2ebbf21f271fe71805bbce751cb4ecddcb7ef3ab49d5dc58f093e` |
+| `PCRemote-0.4.5-osx-x64.zip` | 66,636,062 | `d54bc105744a8eda32898da0d33909f53ab04515611a6cb14112958da9c9a216` |
+| `PCRemote-0.4.5-win-x64-setup.exe` | 62,758,786 | `bad0af246e8a96a514beac8cbd3f3f572553baf246c50fdd146e8c8da4a25658` |
+| `PCRemote-0.4.5-win-x64.zip` | 89,879,396 | `c53fa628ec8527404b2771bb16462ce9a75daa25361fd088bb6e00ebc1ac8d4a` |
+| `SHA256SUMS.txt` | 791 | `1c6e73eef3b05359158ffad0d00ef071220e400499ff3d84dbeb3e7902671797` |
+| `update.json` | 1,492 | `00ba87cb8a8d1b0ab7306d17cdd77a7d077a8514aebc51b878147b96e2f18e16` |
+
+The GitHub preview is a **draft**. Its ten stored asset sizes and SHA-256 digests matched local copies. The existing offline key is required to produce `update.json.sig`. No replacement key was introduced. Publication, anonymous download verification and signature verification remain pending.
