@@ -42,6 +42,7 @@ public sealed record PlatformCapabilities(string Platform, bool Pointer, bool Ke
     bool Shortcuts, bool Volume, bool Launcher, IReadOnlySet<string> PowerActions,
     IReadOnlyDictionary<string, IReadOnlySet<string>> MediaActions)
 {
+    public bool Zoom => Shortcuts;
     public PlatformLabels Labels => PlatformLabels.For(Platform);
     public bool InputEnabled => Pointer || Keyboard || Text || Shortcuts || MediaActions.Values.Any(actions => actions.Count > 0);
     public bool Supports(ControlCommand command) => command.Type switch

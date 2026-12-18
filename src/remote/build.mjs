@@ -11,6 +11,7 @@ if (dirname(output) !== resolve(root) || basename(output) !== 'dist') throw new 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await cp(resolve(root, 'public'), output, { recursive: true });
+await cp(resolve(root, 'node_modules/jsqr/LICENSE'), resolve(output, 'jsQR-LICENSE.txt'));
 const result = await build({
   absWorkingDir: root, entryPoints: ['src/main.ts'], outdir: output,
   entryNames: 'assets/[name]-[hash]', bundle: true, format: 'esm', platform: 'browser',

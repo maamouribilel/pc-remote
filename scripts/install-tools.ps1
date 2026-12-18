@@ -12,8 +12,8 @@ function Get-VerifiedToolArchive([string]$Url, [string]$Name, [string]$Algorithm
     if ((Get-FileHash -LiteralPath $taskArchive -Algorithm $Algorithm).Hash -ne $Expected) { throw "Checksum mismatch: $Name" }
     return $taskArchive
 }
-if (-not (Test-Path -LiteralPath (Join-Path $taskTools 'dotnet/sdk/10.0.404'))) {
-    $taskArchive = Get-VerifiedToolArchive 'https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.404/dotnet-sdk-10.0.404-win-x64.zip' 'dotnet-sdk-10.0.404-win-x64.zip' 'SHA512' '330ddd2665b43cd2e428216a0d8ea1ac7bb19b5434fdc530e62010dc3b52823a620bf95489d628e1ed6f5122401793ee4887cca4a019122361a1231497f632ee'
+if (-not (Test-Path -LiteralPath (Join-Path $taskTools 'dotnet/sdk/10.0.405'))) {
+    $taskArchive = Get-VerifiedToolArchive 'https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-win-x64.zip' 'dotnet-sdk-10.0.405-win-x64.zip' 'SHA512' '0f6f74b00a3a610520f722ae54ef00fdd5039df797eae23f42ed705a0d7d156759ca4aedbf888f5039d60d75e9a547e330e03e3f73a567a06c519fb09237c282'
     Expand-Archive -LiteralPath $taskArchive -DestinationPath (Join-Path $taskTools 'dotnet') -Force -ErrorAction Stop
 }
 if (-not (Test-Path -LiteralPath (Join-Path $taskTools 'node-v24.21.0-win-x64/node.exe'))) {

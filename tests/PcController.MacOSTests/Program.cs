@@ -30,6 +30,8 @@ events.Log.Clear(); input.Text("é😀\r\nx");
 Check(events.Log.Contains("unicode:233:1") && events.Log.Contains("unicode:55357,56832:1") && events.Log.Contains("key:36:1:0:0"), "Unicode scalar pairs and CRLF normalization");
 events.Log.Clear(); input.Shortcut("copy");
 Check(events.Log.Contains("key:8:1:0:1048576") && events.Log.Last() == "key:55:0:0:0", "logical copy resolves layout and releases Command");
+events.Log.Clear(); input.Shortcut("zoomIn"); input.Shortcut("zoomOut");
+Check(events.Log.Contains("key:24:1:0:1048576") && events.Log.Contains("key:27:1:0:1048576") && events.Log.Last() == "key:55:0:0:0", "zoom resolves both layout keys and releases Command");
 events.LayoutMissing = true; Fails(() => input.Shortcut("paste"), "unresolvable layout fails without a held Command"); events.LayoutMissing = false;
 foreach (var action in new[] { "paste", "selectAll", "undo", "switchApp" }) input.Shortcut(action);
 events.Log.Clear(); events.FailNext = true; Fails(() => input.Key("Alt", true), "uncertain down tracked before submission");
@@ -216,6 +218,6 @@ internal sealed class FaultEvents : IMacEvents
     public int Button(int right, int down, int count, ulong flags, int guard) => Add($"button:{right}:{down}:{count}");
     public int Key(ushort key, int down, int repeat, ulong flags, int guard) => Add($"key:{key}:{down}:{repeat}:{flags}");
     public int Unicode(ushort[] text, int length, int down, int guard) { var result = Add($"unicode:{string.Join(',', text)}:{down}"); return FailUnicodeUp && down == 0 ? 0 : result; }
-    public int CommandKey(ushort character) => LayoutMissing ? -1 : character switch { 'c' => 8, 'v' => 9, 'a' => 0, 'z' => 6, 'f' => 3, _ => -1 };
+    public int CommandKey(ushort character) => LayoutMissing ? -1 : character switch { 'c' => 8, 'v' => 9, 'a' => 0, 'z' => 6, 'f' => 3, '=' => 24, '-' => 27, _ => -1 };
     public void Arm() { }
 }

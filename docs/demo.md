@@ -11,7 +11,7 @@ The recording uses a temporary recording backend and synthetic motion. Its test 
 Open **Touchpad**, keep **Touch** selected, and watch your computer.
 
 - Slide one finger to move; tap to click.
-- Scroll with two fingers.
+- Scroll with two fingers. In 0.4.5, try the **Scroll** arrows, focus a browser on the computer and tap **Zoom** + and −. Tap the four corners beside **Air** to expand the pad, then **×** to return.
 - Choose **Start drag**, move, then **End drag**.
 - Tap **Release input** to clear any held controls.
 

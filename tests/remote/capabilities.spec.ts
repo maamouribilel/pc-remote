@@ -38,6 +38,7 @@ for (const viewport of [{ width: 390, height: 700 }, { width: 1280, height: 800 
     await expect(page.locator('[data-modifier="Windows"]')).toHaveText(platform === 'linux' ? 'Super' : 'Command');
     await expect(page.locator('[data-modifier="Alt"]')).toHaveText(platform === 'linux' ? 'Alt' : 'Option');
     await expect(page.locator('[data-shortcut="selectAll"]')).toHaveText(platform === 'linux' ? 'Ctrl + A' : 'Command + A');
+    await expect(page.locator('#keyboard-controls [data-shortcut="zoomIn"]')).toBeEnabled({ enabled: platform !== 'unavailable' });
     if (platform === 'unavailable') await expect(page.locator('[data-key="Enter"]').first()).toBeDisabled();
     else await expect(page.locator('[data-key="Enter"]').first()).toBeEnabled();
     if (platform === 'macos') {

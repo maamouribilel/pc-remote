@@ -58,3 +58,10 @@ Follow the numbered [exact platform manual steps](release-readiness.md#exact-pen
 - [ ] Publish the authorized preview and independently verify every anonymous URL, tag target, size, digest and public update manifest signature.
 
 Exact evidence and remaining manual/platform gates are in [the dated release evidence](release-evidence.md#2026-11-17--044-final-ci-verified-draft-and-windows-installation). The two unchecked publication items prevent calling the release complete.
+
+## 0.4.5 preview · 2026-12-18
+
+- [x] Synchronized product version, Windows project, Desktop inheritance, packaging, installer, README, agent files, guides and security policy. Reviewed both GitHub workflows and the pull request template. The existing final dispatch reads global.json.
+- [x] Recorded initial validation and remaining manual checks in [release evidence](release-evidence.md). Confirmed patched runtime advisory results.
+- [ ] Record all regression checks, dependency and secret scans, clean commit, hosted workflow, package inventories, annotated tag and installed version.
+- [ ] Sign the combined update manifest with the established offline key, verify it and publish the preview. Verify anonymous downloads, hashes, signature, tag and rendered documentation before activating direct links.

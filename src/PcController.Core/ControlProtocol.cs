@@ -98,7 +98,7 @@ public static class KeyboardCommands
 {
     public static readonly HashSet<string> Modifiers = ["Control", "Alt", "Shift", "Windows"];
     public static readonly HashSet<string> Keys = ["Enter", "Backspace", "Escape", "Tab", "Control", "Alt", "Shift", "Windows", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"];
-    public static readonly IReadOnlySet<string> Shortcuts = new HashSet<string> { "copy", "paste", "selectAll", "undo", "switchApp" };
+    public static readonly IReadOnlySet<string> Shortcuts = new HashSet<string> { "copy", "paste", "selectAll", "undo", "switchApp", "zoomIn", "zoomOut" };
 }
 public sealed class InputFailureException : Exception
 {

@@ -1,5 +1,13 @@
 # Release evidence
 
+## Version 0.4.5 — Touchpad controls and in-app pairing, 2026-12-18
+
+The new scroll buttons, zoom shortcuts, touchpad-only view and local QR scanner are described in [setup](setup.md). The 0.4.4 draft was never publicly released. This preview also carries forward its Nuvio controls. The release-day runtime audit flagged GHSA-jwq7-6cph-4ww8 for ASP.NET Core 10.0.15. Microsoft's SHA-512-verified SDK 10.0.405 supplies 10.0.16. The updated runtime advisory query returned no matches for all seven package names.
+
+On Windows the updated Release build passed with zero warnings or errors. Default (277), security (311), pairing (319) and lifecycle (284) checks passed. [Browser and adapter evidence](development.md#2026-12-18--045-remote-controls) uses recording adapters and simulated QR camera input. Hardware camera use, native browser zoom, phone/LAN acceptance, clean-account installation, native player and power execution, macOS Intel, and real Ubuntu GNOME X11/Wayland remain pending.
+
+The final workflow, artifact verification and local installation will be recorded separately. Publication requires the offline signature from the existing production key and verification of the public downloads. The key was unavailable on this Windows PC during preparation.
+
 ## Version 0.4.4 — Nuvio Desktop and security servicing, 2026-11-17 (preparation)
 
 This release is being prepared from the existing 0.4.3 source plus Nuvio Desktop controls. It is not yet published. SDK 10.0.404 bundles .NET/ASP.NET Core/Windows Desktop 10.0.15 from Microsoft’s 2026-11-10 security release; the release-day advisory check found older 10.0.13 runtime packages affected. The static frontend now uses esbuild 0.28.2 plus the existing strict TypeScript checks, removing Vite/picomatch/fdir/tinyglobby from the build graph because the current picomatch release remains affected by GHSA-fc5q-39xc-vjpf. `npm ci`, the new bundle and `npm audit --audit-level=low` passed with zero advisories. No dependency audit is suppressed.

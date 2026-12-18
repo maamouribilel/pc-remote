@@ -11,7 +11,7 @@ def main():
     directory = Path((ROOT / 'artifacts/latest-release.txt').read_text().strip())
     tree = directory / 'PCRemote-win-x64'
     product = version()
-    for name in ['PcController.App.exe', 'PcController.App.dll', 'coreclr.dll', 'wwwroot/index.html', 'licenses/DOTNET-LICENSE.txt', 'licenses/DOTNET-ThirdPartyNotices.txt', 'licenses/QRCODER-LICENSE.txt']:
+    for name in ['PcController.App.exe', 'PcController.App.dll', 'coreclr.dll', 'wwwroot/index.html', 'wwwroot/jsQR-LICENSE.txt', 'licenses/DOTNET-LICENSE.txt', 'licenses/DOTNET-ThirdPartyNotices.txt', 'licenses/QRCODER-LICENSE.txt']:
         if not (tree / name).is_file():
             raise RuntimeError('Required Windows package content missing: ' + name)
     inspect(tree)

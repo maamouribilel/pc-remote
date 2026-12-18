@@ -91,7 +91,7 @@ public sealed class MacInput : IMouseInput, IKeyboardInput, IMediaInput
         lock (gate)
         {
             if (keys.Count != 0 || packet != null) throw new InputFailureException();
-            var character = action switch { "copy" => 'c', "paste" => 'v', "selectAll" => 'a', "undo" => 'z', "switchApp" => '\t', _ => throw new InputFailureException() };
+            var character = action switch { "copy" => 'c', "paste" => 'v', "selectAll" => 'a', "undo" => 'z', "zoomIn" => '=', "zoomOut" => '-', "switchApp" => '\t', _ => throw new InputFailureException() };
             var code = character == '\t' ? 48 : events.CommandKey(character);
             if (code < 0) throw new InputFailureException("Current keyboard layout cannot resolve this Command shortcut. Select a Unicode keyboard layout and retry.");
             SendKey(55, 1UL << 20, true); SendKey((ushort)code, 0, true);

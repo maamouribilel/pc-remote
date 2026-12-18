@@ -51,6 +51,34 @@ export function setupTouchpad(send: Sender, congested: () => boolean) {
     if (!enabled || !flush(true)) return false;
     return send('pointer.button', { button, action });
   }
+  let upDelta = 120;
+  for (const arrow of surface.querySelectorAll<HTMLButtonElement>('[data-scroll]')) {
+    arrow.addEventListener('click', () => {
+      if (enabled && flush(true)) send('pointer.scroll', { dx: 0, dy: arrow.dataset.scroll === 'up' ? upDelta : -upDelta });
+    });
+  }
+  const expand = document.getElementById('expand-pad')!;
+  const exit = document.getElementById('exit-pad')!;
+  function fullPad(on: boolean) {
+    if (on === !exit.hidden) return;
+    release();
+    document.body.classList.toggle('full-pad', on);
+    exit.hidden = !on;
+    if (on) {
+      exit.focus({ preventScroll: true });
+      // The viewport layout also works in browsers without element fullscreen.
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      if (document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {});
+      expand.focus({ preventScroll: true });
+    }
+  }
+  expand.addEventListener('click', () => fullPad(true));
+  exit.addEventListener('click', () => fullPad(false));
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) fullPad(false);
+  });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') fullPad(false); });
   pad.addEventListener('pointerdown', event => {
     if (!enabled || event.pointerType !== 'touch') return;
     event.preventDefault(); pad.setPointerCapture(event.pointerId);
@@ -100,7 +128,8 @@ export function setupTouchpad(send: Sender, congested: () => boolean) {
   });
   document.getElementById('release')!.addEventListener('click', release);
   return {
-    setEnabled(value: boolean) { if (!value) { reset(); active.clear(); blocked = false; } enabled = value; surface.inert = !value; surface.classList.toggle('disabled', !value); hooks.enabled?.(value); },
+    setScrollDirection(natural: unknown) { upDelta = natural === false ? -120 : 120; },
+    setEnabled(value: boolean) { if (!value) { fullPad(false); reset(); active.clear(); blocked = false; } enabled = value; surface.inert = !value; surface.classList.toggle('disabled', !value); hooks.enabled?.(value); },
     release, flush: () => flush(true), held: () => dragging,
     // Air pointer hooks: relative pixel deltas join the same per-frame aggregate; a tap reuses the left click.
     motion(dx: number, dy: number) {

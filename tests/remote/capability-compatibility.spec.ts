@@ -34,6 +34,7 @@ test('older Windows v1 fallback and malformed extension fail-closed', async ({ p
   await page.getByRole('button', { name: 'Request PC approval' }).click();
   await expect(page.locator('#state')).toHaveText('Connected securely');
   await expect(page.locator('#left-click')).toBeEnabled();
+  await expect(page.locator('#mouse-controls [data-shortcut="zoomIn"]')).toBeDisabled();
   await page.locator('#tab-keyboard').click();
   await expect(page.locator('[data-modifier="Windows"]')).toContainText('Win');
   await expect(page.locator('[data-shortcut="selectAll"]')).toContainText('Ctrl + A');

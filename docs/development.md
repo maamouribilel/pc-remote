@@ -8,7 +8,7 @@ Build the companion for the computer being controlled. User installation and pai
 - Internet access for the initial toolchain/dependency downloads.
 - For control: a phone, tablet or computer with a modern browser on the same trusted network. iPhone Safari is the verified path; on Windows that network must be marked **Private**, on macOS and Ubuntu you approve the interface in the companion.
 
-The scripts prefer a verified portable toolchain in `.tools/`: **.NET SDK 10.0.404**, **Node.js 24.21.0**, and **npm 11.19.0**. Packaged releases bundle .NET runtime 10.0.15 and do not need development tools.
+The scripts prefer a verified portable toolchain in `.tools/`: **.NET SDK 10.0.405**, **Node.js 24.21.0**, and **npm 11.19.0**. Packaged releases bundle .NET runtime 10.0.16 and do not need development tools.
 
 ## Install, build, and run
 
@@ -35,7 +35,7 @@ python3 scripts/portable.py desktop
 
 `build.ps1` runs `npm ci`, TypeScript checking, a production esbuild bundle, and a .NET solution build, and copies the built web app into the companion's `wwwroot/`; `run.ps1` selects the portable runtime when available. `portable.py build` does the same for the shared companion, and `desktop` starts it; packaging commands for each platform are under [Shared backend development](#shared-backend-development-on-macoslinux) and [Build and deploy](#build-and-deploy).
 
-Since 0.4.4, `src/remote/build.mjs` bundles the local TypeScript/CSS with pinned esbuild 0.28.2, emits hashed asset URLs into the HTML and copies `public/` to `dist/`. The remote has no development server or runtime npm dependency. This replaces Vite's currently affected picomatch dependency graph; `npm audit` still fails on any advisory. SDK 10.0.404 provides the 10.0.15 runtime security servicing update.
+Since 0.4.4, `src/remote/build.mjs` bundles the local TypeScript/CSS with pinned esbuild 0.28.2, emits hashed asset URLs into the HTML and copies `public/` to `dist/`. The remote bundles jsQR 1.4.0 and its license locally and needs no development server. This replaces Vite's currently affected picomatch dependency graph; `npm audit` still fails on any advisory. SDK 10.0.404 provides the 10.0.15 runtime security servicing update.
 
 ## Environment configuration
 
@@ -185,7 +185,7 @@ Deploy the companion to the computer you want to control. Its web app is bundled
 
 ```powershell
 ./scripts/stop.ps1 -Configuration Release
-./scripts/package.ps1 -Version 0.4.4
+./scripts/package.ps1 -Version 0.4.5
 Get-Content ./artifacts/latest-release.txt
 ```
 
@@ -193,11 +193,19 @@ Packaging obtains the verified local Inno Setup compiler if needed, rebuilds Rel
 
 | Output | Use |
 | :--- | :--- |
-| `PCRemote-0.4.4-win-x64-setup.exe` | Per-user installation, Start menu shortcut, uninstall entry |
-| `PCRemote-0.4.4-win-x64.zip` | Portable distribution; keep the executable and adjacent files together |
+| `PCRemote-0.4.5-win-x64-setup.exe` | Per-user installation, Start menu shortcut, uninstall entry |
+| `PCRemote-0.4.5-win-x64.zip` | Portable distribution; keep the executable and adjacent files together |
 | `PCRemote-win-x64/` | App, bundled runtime, web assets, documentation, license notices |
 | `SHA256SUMS.txt` | Installer and archive hashes |
 
 The installer targets `%LOCALAPPDATA%\Programs\PCRemote`. Review the [release checklist](release-checklist.md) before distributing binaries. Pinned tools and lockfiles support repeatable inputs; byte-identical installer output is not claimed.
 
 Generated releases, dependencies, SDKs, environment files, certificate exports, credentials, logs, and temporary files are excluded from Git. **Never distribute `.protected` files or private keys.** Uninstall retains local data for reinstall; permanent retirement also requires removing certificate trust. See [setup](setup.md), [troubleshooting](troubleshooting.md), and [third-party notices](third-party.md).
+
+## 2026-12-18 · 0.4.5 remote controls
+
+The Windows Release build passed. Default Windows checks (277), portable checks (397), and the macOS (71) and Linux (97) adapter checks ran on Windows. The adapter checks used recording implementations for the new zoom shortcuts.
+
+The Edge loopback tests used the repository's temporary recording fixture and its browser-only TLS bypass. The mouse test fed QRCoder images through a synthetic camera, rejected a different origin, decoded the fixture link, checked camera shutdown, requested approval and connected over WSS. The fixture approves automatically. Connection tests also covered camera denial and an expired challenge. Touch checks recorded both scroll directions and zoom actions, movement in the expanded pad and return to the controls. Portrait and landscape checks included 390 × 700 and 844 × 390.
+
+Physical camera permissions and scanning in Safari and the Home Screen app, renewal after real device expiry, native browser zoom, physical scrolling and native fullscreen on a phone remain unverified.

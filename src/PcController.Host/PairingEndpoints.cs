@@ -213,7 +213,7 @@ public sealed partial class CompanionServer
                 await socket.CloseOutputAsync(WebSocketCloseStatus.PolicyViolation, "input_failed", close.Token); return;
             }
             if (command.Type == "ping")
-                await SendControlReply(socket, new { v = 1, seq = previous, type = "pong", session = session.Id, payload = new { capabilities = Capabilities, readiness = Readiness, mediaProfile = MediaSettings.Profile, volume = Capabilities.Volume ? PcActions.GetVolume() : new VolumeState(false), power = PublicPower(), powerMessage = PowerMessage } }, lifetime.Token);
+                await SendControlReply(socket, new { v = 1, seq = previous, type = "pong", session = session.Id, payload = new { naturalScroll = PointerSettings.Value.NaturalScroll, capabilities = Capabilities, readiness = Readiness, mediaProfile = MediaSettings.Profile, volume = Capabilities.Volume ? PcActions.GetVolume() : new VolumeState(false), power = PublicPower(), powerMessage = PowerMessage } }, lifetime.Token);
             else if (command.Type == "text.insert")
                 await SendControlReply(socket, new { v = 1, seq = previous, type = "ack", session = session.Id, payload = new { } }, lifetime.Token);
         }

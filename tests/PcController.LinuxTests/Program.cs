@@ -45,6 +45,11 @@ internal static class Program
         input.Key("Shift", true); e.Missing = 0xffe1; input.Key("Shift", false); Check(e.Held.Count == 0, "key up retains original token after layout resolution disappears"); e.Missing = 0;
         input.Key("Shift", true); var count = e.Calls.Count; input.Key("Shift", true); Check(e.Calls.Count == count, "modifier repeat idempotent"); input.ReleaseAll();
         input.Shortcut("copy"); Check(e.Calls.TakeLast(4).Select(c => c.Code).SequenceEqual(new[] {0xffe3, (int)'c', (int)'c', 0xffe3}), "Ctrl copy logical symbol mapping");
+        foreach (var (action, symbol) in new[] { ("zoomIn", '+'), ("zoomOut", '-') })
+        {
+            input.Shortcut(action);
+            Check(e.Calls.TakeLast(4).Select(c => c.Code).SequenceEqual(new[] { 0xffe3, (int)symbol, (int)symbol, 0xffe3 }), "Ctrl zoom mapping " + action);
+        }
         input.Shortcut("switchApp"); Check(e.Calls.TakeLast(4).First().Code == 0xffe9, "Alt Tab mapping");
         foreach (var key in KeyboardCommands.Keys) { input.Press(key); Check(e.Held.Count == 0, "navigation/modifier " + key); }
         input.Scroll(60, 60); var before = e.Calls.Count; input.Scroll(60, 60);

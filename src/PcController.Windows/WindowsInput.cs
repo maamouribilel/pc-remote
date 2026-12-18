@@ -76,6 +76,7 @@ public sealed class WindowsInput : IMouseInput, IKeyboardInput, IMediaInput
         "Control" => (0xA2, false), "Alt" => (0xA4, false), "Shift" => (0xA0, false), "Windows" => (0x5B, true),
         "ArrowLeft" => (0x25, true), "ArrowUp" => (0x26, true), "ArrowRight" => (0x27, true), "ArrowDown" => (0x28, true),
         "Home" => (0x24, true), "End" => (0x23, true), "PageUp" => (0x21, true), "PageDown" => (0x22, true),
+        "Add" => (0x6B, false), "Subtract" => (0x6D, false),
         "A" => (0x41, false), "C" => (0x43, false), "V" => (0x56, false), "Z" => (0x5A, false),
         "K" => (0x4B, false), "J" => (0x4A, false), "L" => (0x4C, false), "F" => (0x46, false), "M" => (0x4D, false), "N" => (0x4E, false), "P" => (0x50, false), "Space" => (0x20, false),
         "MediaPlayPause" => (0xB3, true), "MediaNext" => (0xB0, true), "MediaPrevious" => (0xB1, true), "VolumeUp" => (0xAF, true), "VolumeDown" => (0xAE, true), "VolumeMute" => (0xAD, true),

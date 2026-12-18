@@ -13,9 +13,30 @@ test('approved real WSS gestures preserve ordering and release on cancellation a
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error' || message.type() === 'warning') errors.push(message.text()); });
-  await page.goto('/#pair=' + fixture.challenge);
+  await page.goto('/');
   await expect(page).toHaveTitle('PC Remote · secure pairing');
   await expect(page.locator('#state')).toHaveText('Secure transport · unpaired');
+  // Feed real QR pixels through a synthetic camera, without requesting device access.
+  await page.evaluate(({ foreign, valid }) => {
+    const frames = [foreign, valid];
+    navigator.mediaDevices.getUserMedia = async () => {
+      const bytes = Uint8Array.from(atob(frames.shift()!), c => c.charCodeAt(0));
+      const image = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+      const canvas = document.createElement('canvas');
+      canvas.width = image.width; canvas.height = image.height;
+      const stream = canvas.captureStream(5);
+      canvas.getContext('2d')!.drawImage(image, 0, 0);
+      (window as any).testCamera = stream;
+      return stream;
+    };
+  }, fixture);
+  await page.locator('#scan-pair').click();
+  await expect(page.locator('#scan-status')).toContainText('at this address');
+  await expect(page.locator('#pair-link')).toHaveValue('');
+  await page.locator('#scan-pair').click();
+  await expect(page.locator('#scan-status')).toContainText('Code scanned');
+  expect(await page.evaluate(() => (window as any).testCamera.getVideoTracks()[0].readyState)).toBe('ended');
+  await expect(page.locator('#pair-link')).toHaveValue(fixture.challenge);
   await page.getByRole('button', { name: 'Request PC approval' }).click();
   await expect(page.locator('#state')).toHaveText('Connected securely', { timeout: 10000 });
   await page.reload();
@@ -41,12 +62,19 @@ test('approved real WSS gestures preserve ordering and release on cancellation a
     const box = (await page.locator('#touchpad').boundingBox())!;
     return { x: Math.round(box.x + 70), y: Math.round(box.y + 70) };
   }
+  await expect(page.locator('#drag')).toBeInViewport({ ratio: 1 });
+  await page.locator('#expand-pad').click();
+  await expect(page.locator('.tab-bar')).toBeHidden();
+  await expect.poll(async () => (await page.locator('#touchpad').boundingBox())!.height).toBeGreaterThan(680);
+  await page.screenshot({ path: path.join(os.tmpdir(), 'pc-ui-expanded.png') });
   let p = await position();
   await touch('touchStart', [{ id: 1, ...p }]);
   await touch('touchMove', [{ id: 1, x: p.x + 30, y: p.y + 20 }]);
   await touch('touchEnd', []);
   try { await expect.poll(() => events().some(e => e.startsWith('move:'))).toBe(true); }
   catch { throw new Error(JSON.stringify({ events: events(), trace: await page.evaluate(() => (window as unknown as { touchTrace: string[] }).touchTrace), box: await page.locator('#touchpad').boundingBox(), point: p, errors })); }
+  await page.locator('#exit-pad').click();
+  await expect(page.locator('.tab-bar')).toBeVisible();
   const clicksBefore = events().filter(e => e.startsWith('click:')).length;
   p = await position();
   await touch('touchStart', [{ id: 1, ...p }, { id: 2, x: p.x + 40, y: p.y }]);
@@ -55,6 +83,12 @@ test('approved real WSS gestures preserve ordering and release on cancellation a
   try { await expect.poll(() => events().some(e => e.startsWith('scroll:'))).toBe(true); }
   catch { throw new Error(JSON.stringify({ events: events(), trace: await page.evaluate(() => (window as unknown as { touchTrace: string[] }).touchTrace), errors })); }
   expect(events().filter(e => e.startsWith('click:')).length).toBe(clicksBefore);
+  await page.getByRole('button', { name: 'Scroll up' }).tap();
+  await page.getByRole('button', { name: 'Scroll down' }).tap();
+  await page.getByRole('button', { name: 'Zoom in' }).tap();
+  await page.getByRole('button', { name: 'Zoom out' }).tap();
+  await expect.poll(() => events().filter(e => /^(scroll|shortcut):/.test(e)).slice(-4))
+    .toEqual(['scroll:0,120', 'scroll:0,-120', 'shortcut:zoomIn', 'shortcut:zoomOut']);
   await page.locator('#right-click').click(); await page.locator('#double-click').click();
   await expect.poll(() => events().includes('click:right:False') && events().includes('click:left:True')).toBe(true);
   await page.locator('#drag').click();
@@ -227,6 +261,10 @@ test('approved real WSS gestures preserve ordering and release on cancellation a
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.locator('#tab-touchpad').click();
     await page.locator('#touchpad').scrollIntoViewIfNeeded();
+    if (viewport.width === 844) {
+      await expect(page.locator('#expand-pad')).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('#drag')).toBeInViewport({ ratio: 1 });
+    }
     await page.screenshot({ path: path.join(os.tmpdir(), `pc-ui-touchpad-${viewport.width}x${viewport.height}.png`), animations: 'disabled' });
     for (const panel of ['keyboard', 'navigation', 'media', 'pc']) {
       await page.locator(`#tab-${panel}`).click();

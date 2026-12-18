@@ -28,6 +28,8 @@ void Check(bool success, string name)
 }
 MouseChecks.Run(Check);
 KeyboardChecks.Run(Check);
+Check(WindowsShortcutMappings.Shortcuts["zoomIn"].SequenceEqual(["Control", "Add"]) &&
+      WindowsShortcutMappings.Shortcuts["zoomOut"].SequenceEqual(["Control", "Subtract"]), "Windows zoom uses Ctrl and keypad +/-");
 MediaChecks.Run(Check);
 PcActionChecks.Run(Check);
 await UpdateChecks.Run(Check);

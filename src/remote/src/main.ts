@@ -1,5 +1,6 @@
 import { readCapabilities, renderLabels, supports, unavailable, labels, type Capabilities } from './capabilities';
 import './style.css';
+import { setupScanner } from './scanner';
 import { setupTouchpad } from './touchpad';
 import { setupAirPointer } from './air-pointer';
 import { setupKeyboard } from './keyboard';
@@ -22,6 +23,7 @@ const form = element<HTMLFormElement>('pair-form');
 const link = element<HTMLInputElement>('pair-link'), name = element<HTMLInputElement>('device-name');
 const submit = element<HTMLButtonElement>('pair-submit');
 const takeover = element<HTMLButtonElement>('takeover'), forget = element<HTMLButtonElement>('forget');
+const stopScanner = setupScanner(link);
 const supplied = new URLSearchParams(location.hash.slice(1)).get('pair');
 if (supplied) link.value = supplied;
 if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -55,7 +57,7 @@ function applyCapabilities(value: Capabilities) {
 }
 function enableControl(auth: boolean) {
   controlReady = auth; controls.setEnabled(auth && capabilities.pointer); keyboard.setEnabled(auth); media.setEnabled(auth);
-  for (const button of document.querySelectorAll<HTMLButtonElement>('#mouse-controls button')) button.disabled = !auth || !capabilities.pointer;
+  for (const button of document.querySelectorAll<HTMLButtonElement>('#mouse-controls button:not([data-shortcut])')) button.disabled = !auth || !capabilities.pointer;
 }
 const releaseButton = element<HTMLButtonElement>('release');
 let pending: { sequence: number; started: number } | undefined;
@@ -120,6 +122,7 @@ function openSocket(auth: boolean, version: number) {
       if (auth && reply.payload?.capabilities) applyCapabilities(readCapabilities({ protocol: 1, capabilities: reply.payload.capabilities }));
       if (typeof reply.payload?.mediaProfile === 'string') media.profile(reply.payload.mediaProfile);
       pc.setConnection(auth, reply.session); if (auth) pc.sync(reply.payload ?? {});
+      if (auth) controls.setScrollDirection(reply.payload?.naturalScroll);
       enableControl(auth);
       if (pairing) display('Waiting for PC approval', true);
       // Unpaired heartbeats keep the last pairing explanation visible until the person acts.
@@ -139,7 +142,7 @@ async function pollApproval(version: number) {
     if (version !== generation || document.hidden) return;
     if (result.state === 'approved') { pairing = false; submit.disabled = false; connect(); return; }
     if (result.state === 'pending') {
-      pairing = true; form.hidden = true; display('Waiting for PC approval', socket?.readyState === WebSocket.OPEN);
+      stopScanner(); pairing = true; form.hidden = true; display('Waiting for PC approval', socket?.readyState === WebSocket.OPEN);
       poll = setTimeout(() => pollApproval(version), 2000); return;
     }
     pairing = false; form.hidden = false; submit.disabled = false;
@@ -164,7 +167,8 @@ async function connect(take = false) {
     if (status.protocol !== 1) { applyCapabilities(unavailable); display('Unsupported companion protocol', false, 'Use a compatible companion and browser remote.'); return; }
     const wasAuthenticated = authenticated;
     authenticated = status.authenticated; form.hidden = authenticated; forget.hidden = !authenticated;
-    if (!authenticated) takeover.hidden = true;
+    if (authenticated) stopScanner();
+    else takeover.hidden = true;
     if (authenticated && !wasAuthenticated) { (document.getElementById('connection-details') as HTMLDetailsElement).open = false; connectionPanel.close(); }
     if (!authenticated) connectionPanel.open(true);
     applyCapabilities(authenticated ? readCapabilities(status) : unavailable);
@@ -191,7 +195,7 @@ async function connect(take = false) {
   }
 }
 form.addEventListener('submit', async event => {
-  event.preventDefault(); submit.disabled = true; clearTimeout(poll);
+  event.preventDefault(); stopScanner(); submit.disabled = true; clearTimeout(poll);
   try {
     let challenge = link.value.trim();
     if (challenge.includes('#')) challenge = new URLSearchParams(challenge.split('#')[1]).get('pair') ?? '';

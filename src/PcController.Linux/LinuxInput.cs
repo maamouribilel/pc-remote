@@ -111,7 +111,7 @@ public sealed class LinuxInput : IMouseInput, IKeyboardInput, IMediaInput
         lock (gate)
         {
             if (keys.Count != 0 || logicalHeld.Count != 0 || composePending) throw new InputFailureException();
-            var symbol = action switch { "copy" => 'c', "paste" => 'v', "selectAll" => 'a', "undo" => 'z', "switchApp" => 0xff09u, _ => throw new InputFailureException() };
+            var symbol = action switch { "copy" => 'c', "paste" => 'v', "selectAll" => 'a', "undo" => 'z', "zoomIn" => '+', "zoomOut" => '-', "switchApp" => 0xff09u, _ => throw new InputFailureException() };
             Batch(action == "switchApp" ? 0xffe9u : 0xffe3u, symbol);
         }
     }

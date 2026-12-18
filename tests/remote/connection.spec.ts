@@ -51,3 +51,15 @@ test('pair form reports an expired challenge without granting control', async ({
   const status = await page.request.get('/api/status');
   expect((await status.json()).authenticated).toBe(false);
 });
+
+test('camera denial leaves manual pairing available', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#scan-pair')).toBeVisible();
+  await page.evaluate(() => {
+    navigator.mediaDevices.getUserMedia = async () => { throw new DOMException('Denied', 'NotAllowedError'); };
+  });
+  await page.locator('#scan-pair').click();
+  await expect(page.locator('#scan-status')).toContainText('paste the pairing link');
+  await expect(page.locator('#pair-camera')).toBeHidden();
+  await expect(page.locator('#pair-link')).toBeEditable();
+});

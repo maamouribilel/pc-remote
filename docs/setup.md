@@ -1,6 +1,6 @@
 # Setup and everyday use
 
-PC Remote runs a companion on the computer you control and serves a browser remote to your device. This guide describes the current **0.4.4 preview**. Windows is primary; macOS and Ubuntu are experimental. From 0.4.3 the companion asks once whether to check GitHub for new versions; see [download help](releases.md#find-out-about-new-versions).
+PC Remote runs a companion on the computer you control and serves a browser remote to your device. This guide describes the current **0.4.5 preview**. Windows is primary; macOS and Ubuntu are experimental. From 0.4.3 the companion asks once whether to check GitHub for new versions; see [download help](releases.md#find-out-about-new-versions).
 
 | Computer | Start here |
 | :--- | :--- |
@@ -30,11 +30,15 @@ Expand **Certificate & network setup** for the public trust export, fingerprint,
 4. Create a fresh pairing link, scan the QR and open it in your browser. Name the device, tap **Request PC approval**, and approve it on the computer. The link lasts two minutes and is single use.
 5. Wait for **Connected securely**. The gear opens connection status, round-trip time and the connection test. On iPhone, optionally use Safari **Share → Add to Home Screen**, with **Open as Web App** if shown; approve that browser separately if asked.
 
+**Renew access in the remote (0.4.5).** When pairing expires, open the same trusted address or Home Screen app. Create a fresh link on the computer. In **Connection settings**, tap **Scan pairing QR code**, allow camera access and point at the computer's QR code. Frames are decoded locally. Check the device name, tap **Request PC approval** and approve the request on the computer. The scanner accepts only the current HTTPS address. If the address changed, open the new trusted address first. If the camera is unavailable, paste the link or challenge.
+
 Remembered authentication expires after 30 days. **Revoke** on the companion removes it immediately. One browser owns input; **Take over control** explicitly replaces the current controller.
 
 ## Touchpad
 
 Use **Touch** for one-finger movement, tap to click, double tap, two-finger scrolling and three-finger cancellation. Dedicated controls provide right/double click. **Start drag** holds the left button; move using the pad, then choose **End drag** or **Release input**.
+
+**New in 0.4.5.** Tap the **Scroll** arrows for individual wheel steps. Focus the browser on the computer and tap **Zoom** − or + to change the page size. These shortcuts also appear in **Keyboard → More shortcuts**. Other apps may handle them differently. In Touch mode, tap the four corners beside **Air** for a touchpad-only view. Tap **×** to return. The pad fills the browser viewport when the browser cannot hide its own controls. Entering or leaving the view releases held input.
 
 Adjust pointer sensitivity and natural scrolling in the companion. The software keyboard and landscape view can reduce usable height; scroll the controls normally.
 

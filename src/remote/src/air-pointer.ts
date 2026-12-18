@@ -105,6 +105,7 @@ export function setupAirPointer(pointer: Pointer) {
     mode = next; pointer.release(); // releases held input and stops pointing before the surfaces swap
     for (const button of modes) { const on = button.dataset.mode === mode; button.setAttribute('aria-checked', String(on)); button.tabIndex = on ? 0 : -1; }
     touchpad.hidden = mode !== 'touch'; pad.hidden = mode !== 'air'; settingsButton.hidden = mode !== 'air';
+    document.getElementById('expand-pad')!.hidden = mode !== 'touch';
     update();
   }
   for (const button of modes) {

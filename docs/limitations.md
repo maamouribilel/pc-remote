@@ -1,6 +1,8 @@
 # Current limitations
 
-Current public release: **0.4.4 preview**. Windows is the primary platform; macOS and Ubuntu are experimental. This page states current limits first. Dated roadmap notes below describe earlier stages and are retained as history.
+Planned release: **0.4.5 preview**. Windows is the primary platform; macOS and Ubuntu are experimental. This page states current limits first. Dated roadmap notes below describe earlier stages and are retained as history.
+
+The 0.4.5 scanner needs a trusted HTTPS origin and camera permission. It accepts only the current computer address. Physical phone camera, native full-screen and browser zoom checks remain pending. Zoom affects the focused application.
 
 ## Connection and trust
 
@@ -51,7 +53,7 @@ The text below records earlier milestones. Statements such as a feature being un
 
 # First-release limits
 
-Current public preview: **0.4.4** (Windows companion plus experimental macOS/Ubuntu archives). It bundles .NET 10.0.15 from the 2026-11-10 security release; 0.2.1 bundled the affected 10.0.12 runtime. It fixes the shared HTTP-budget and late media-authorization issues in 0.2.0; upgrade older builds. Automated dependency/security checks cannot guarantee absence of unknown bugs. Trusted-network, trusted-browser, certificate, and manual acceptance limits below still apply. See [security policy](../.github/SECURITY.md) and [current release evidence](release-evidence.md#version-021--security-hardening-2026-10-12).
+Planned preview: **0.4.5** (Windows companion plus experimental macOS/Ubuntu archives). It bundles .NET 10.0.16 from the 2026-12-08 security release; 0.2.1 bundled the affected 10.0.12 runtime. It fixes the shared HTTP-budget and late media-authorization issues in 0.2.0; upgrade older builds. Automated dependency/security checks cannot guarantee absence of unknown bugs. Trusted-network, trusted-browser, certificate, and manual acceptance limits below still apply. See [security policy](../.github/SECURITY.md) and [current release evidence](release-evidence.md#version-021--security-hardening-2026-10-12).
 
 - Trusted local network and a signed-in interactive desktop session only (Windows, macOS or Ubuntu). No internet routing, Bluetooth, Wake-on-LAN, screen streaming, file/clipboard transfer, arbitrary commands, simultaneous controllers or native phone apps; the remote is a browser page. Version 0.2.0 can open PC-configured executables, set Windows output volume, and request Sleep/Restart/Shut down after confirmation and a 30-second countdown.
 - Launcher focus is subject to Windows foreground activation restrictions; if focus is denied, the existing app flashes and the phone advises selecting it on the PC. Launcher buttons do not navigate to a video or start playback automatically. The volume slider controls the current Windows output, separately from app-specific volume; moving it unmutes Windows. Output-device switching is not included.

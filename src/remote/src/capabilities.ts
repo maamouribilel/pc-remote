@@ -1,5 +1,5 @@
 export type Capabilities = {
-  platform: string; pointer: boolean; keyboard: boolean; text: boolean; shortcuts: boolean;
+  platform: string; pointer: boolean; keyboard: boolean; text: boolean; shortcuts: boolean; zoom?: boolean;
   volume: boolean; launcher: boolean; powerActions: string[]; mediaActions: Record<string, string[]>;
 };
 const actions = ['playPause', 'next', 'previous', 'volumeUp', 'volumeDown', 'mute'];
@@ -32,7 +32,7 @@ export function supports(c: Capabilities, type: string, payload: any) {
   if (type.startsWith('pointer.')) return c.pointer;
   if (type.startsWith('key.')) return c.keyboard;
   if (type === 'text.insert') return c.text;
-  if (type === 'shortcut') return c.shortcuts;
+  if (type === 'shortcut') return c.shortcuts && (!['zoomIn', 'zoomOut'].includes(payload.action) || c.zoom === true);
   if (type === 'media.action') return c.mediaActions[payload.profile]?.includes(payload.action) === true;
   return false;
 }
@@ -44,6 +44,7 @@ export function renderLabels(c: Capabilities) {
     const icon = button.querySelector('[data-icon="windows"]'); if (icon) (icon as HTMLElement).hidden = !['windows', 'legacy-v1', 'recording'].includes(c.platform);
   }
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-shortcut]')) {
+    if (button.dataset.shortcut?.startsWith('zoom')) continue;
     const key = ({ copy: 'C', paste: 'V', selectAll: 'A', undo: 'Z' } as Record<string, string>)[button.dataset.shortcut!];
     const text = key ? `${l.shortcut} + ${key}` : l.switchApp;
     const span = button.querySelector('span:last-child'); if (span) span.textContent = text; else button.textContent = text;

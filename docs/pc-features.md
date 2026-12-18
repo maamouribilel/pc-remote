@@ -1,6 +1,6 @@
 # Apps, volume and power
 
-Current preview: **0.4.4**. Reload the remote or reopen the Home Screen app after updating. The browser adapts controls to the companion's capabilities; local permissions and service availability can disable individual actions. Windows is primary; macOS and Ubuntu are experimental. For Touch/Air, text and navigation, use [setup and everyday use](setup.md); for a guided tour, use [the demo](demo.md).
+Current preview: **0.4.5**. Reload the remote or reopen the Home Screen app after updating. The browser adapts controls to the companion's capabilities; local permissions and service availability can disable individual actions. Windows is primary; macOS and Ubuntu are experimental. For Touch/Air, text and navigation, use [setup and everyday use](setup.md); for a guided tour, use [the demo](demo.md).
 
 | Feature | Windows | macOS (experimental) | Ubuntu (experimental) |
 | :--- | :--- | :--- | :--- |

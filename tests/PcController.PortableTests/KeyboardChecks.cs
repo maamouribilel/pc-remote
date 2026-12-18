@@ -9,6 +9,8 @@ internal static class KeyboardChecks
         check(Parse("text.insert", new { text = "été 😀" }, out _), "Unicode text protocol accepts accents and surrogate pairs");
         check(!Parse("text.insert", new { text = new string('a', 257) }, out _) && !Parse("text.insert", new { text = "a\0b" }, out _) && !Parse("text.insert", new { text = "" }, out _), "text length and control-character bounds");
         check(Parse("key.down", new { key = "ArrowLeft" }, out _) && !Parse("key.down", new { key = "F99" }, out _) && !Parse("shortcut", new { action = "runCommand" }, out _), "physical keys and shortcuts allowlisted");
+        check(Parse("shortcut", new { action = "zoomIn" }, out _) && Parse("shortcut", new { action = "zoomOut" }, out _) &&
+            !Parse("key.press", new { key = "Add" }, out _), "zoom is allowlisted only as a shortcut");
         var replay = JsonSerializer.SerializeToUtf8Bytes(new { v = 1, seq = 2, type = "text.insert", payload = new { text = "sample" } });
         check(!ControlProtocol.TryParse(replay, 2, out _), "text sequence replay rejected before insertion");
         var now = DateTimeOffset.UtcNow; var input = new RecordingMouse();

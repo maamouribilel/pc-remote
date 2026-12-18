@@ -9,7 +9,7 @@
 Turn your browser into a touchpad, an Air pointer, a keyboard and a media remote.<br>
 Run the companion on your computer. Pair locally. Keep your controls within reach.
 
-[![Download](https://img.shields.io/badge/Download-v0.4.4_preview-5EE8BE?style=flat-square)](https://github.com/maamouribilel/pc-remote/releases/tag/v0.4.4) [![Windows](https://img.shields.io/badge/Windows-primary-0078D4?style=flat-square)](#compatibility) [![macOS](https://img.shields.io/badge/macOS-experimental-8A8F98?style=flat-square)](#compatibility) [![Ubuntu](https://img.shields.io/badge/Ubuntu-experimental-E95420?style=flat-square)](#compatibility) [![License](https://img.shields.io/badge/License-MIT-5EE8BE?style=flat-square)](LICENSE)
+[![Download](https://img.shields.io/badge/Download-v0.4.5_pending-5EE8BE?style=flat-square)](https://github.com/maamouribilel/pc-remote/releases) [![Windows](https://img.shields.io/badge/Windows-primary-0078D4?style=flat-square)](#compatibility) [![macOS](https://img.shields.io/badge/macOS-experimental-8A8F98?style=flat-square)](#compatibility) [![Ubuntu](https://img.shields.io/badge/Ubuntu-experimental-E95420?style=flat-square)](#compatibility) [![License](https://img.shields.io/badge/License-MIT-5EE8BE?style=flat-square)](LICENSE)
 
 **[Download](#download)** · **[See it in action](#demo)** · **[Set it up](#getting-started)** · **[User guide](docs/setup.md)** · **[Build from source](docs/development.md)**
 
@@ -35,7 +35,9 @@ Watch your computer's screen while your phone handles the controls. PC Remote se
 
 PC Remote controls the desktop you can see. Screen streaming, internet access, file transfer, clipboard synchronization and Wake-on-LAN are outside its scope. See [current limitations](docs/limitations.md).
 
-**New in 0.4.4:** [Nuvio Desktop controls](docs/nuvio.md), including next episode, skip intro/recap and player panels. Focus the built-in player; skipping requires Nuvio’s current skip prompt.
+**Preview 0.4.5** adds scroll arrows, browser zoom, a full-screen touchpad and an in-app QR scanner for re-pairing. [Try the new controls](docs/setup.md#touchpad).
+
+**Introduced in 0.4.4** · [Nuvio Desktop controls](docs/nuvio.md), including next episode, skip intro/recap and player panels. Focus the built-in player; skipping requires Nuvio’s current skip prompt.
 
 <img src="docs/assets/v0.4.4/nuvio-controls.png" alt="Actual Nuvio Desktop profile and contextual skip button in the bundled phone remote" width="250"> <img src="docs/assets/v0.4.4/nuvio-panels.png" alt="Actual Nuvio next episode, subtitles, audio, sources, episodes and picture-in-picture controls, scrolled into view" width="250">
 
@@ -43,28 +45,31 @@ PC Remote controls the desktop you can see. Screen streaming, internet access, f
 
 ## Download
 
-**Current release: [v0.4.4 preview](https://github.com/maamouribilel/pc-remote/releases/tag/v0.4.4).** Windows is the primary platform; macOS and Ubuntu companions are experimental.
+**[Published downloads](https://github.com/maamouribilel/pc-remote/releases).** The latest public preview is 0.4.3. The 0.4.5 preview awaits offline signing. Download links open the published release list until then. Windows is the primary platform; macOS and Ubuntu companions are experimental.
 
 | Your computer | Download | Setup |
 | :--- | :--- | :--- |
-| **Windows x64** | **[Installer](https://github.com/maamouribilel/pc-remote/releases/download/v0.4.4/PCRemote-0.4.4-win-x64-setup.exe)** · [Portable ZIP](https://github.com/maamouribilel/pc-remote/releases/download/v0.4.4/PCRemote-0.4.4-win-x64.zip) | [Windows guide](docs/setup.md#windows-companion) |
-| **macOS · Apple Silicon** | [Experimental ZIP](https://github.com/maamouribilel/pc-remote/releases/download/v0.4.4/PCRemote-0.4.4-osx-arm64.zip) | [macOS guide](docs/macos-setup.md) |
-| **macOS · Intel** | [Experimental ZIP](https://github.com/maamouribilel/pc-remote/releases/download/v0.4.4/PCRemote-0.4.4-osx-x64.zip) | [macOS guide](docs/macos-setup.md) · Intel hardware untested |
-| **Ubuntu 24.04 x64 · GNOME** | [Experimental archive](https://github.com/maamouribilel/pc-remote/releases/download/v0.4.4/PCRemote-0.4.4-linux-x64.tar.gz) | [Ubuntu guide](docs/linux-setup.md) |
+| **Windows x64** | **[Installer](https://github.com/maamouribilel/pc-remote/releases)** · [Portable ZIP](https://github.com/maamouribilel/pc-remote/releases) | [Windows guide](docs/setup.md#windows-companion) |
+| **macOS · Apple Silicon** | [Experimental ZIP](https://github.com/maamouribilel/pc-remote/releases) | [macOS guide](docs/macos-setup.md) |
+| **macOS · Intel** | [Experimental ZIP](https://github.com/maamouribilel/pc-remote/releases) | [macOS guide](docs/macos-setup.md) · Intel hardware untested |
+| **Ubuntu 24.04 x64 · GNOME** | [Experimental archive](https://github.com/maamouribilel/pc-remote/releases) | [Ubuntu guide](docs/linux-setup.md) |
 
-[SHA-256 checksums](https://github.com/maamouribilel/pc-remote/releases/download/v0.4.4/SHA256SUMS.txt) · [Release notes](https://github.com/maamouribilel/pc-remote/releases/tag/v0.4.4) · [All versions](https://github.com/maamouribilel/pc-remote/releases) · [Download help](docs/releases.md)
+[SHA-256 checksums](https://github.com/maamouribilel/pc-remote/releases) · [Release notes](https://github.com/maamouribilel/pc-remote/releases) · [All versions](https://github.com/maamouribilel/pc-remote/releases) · [Download help](docs/releases.md)
 
 Downloads are unsigned. Windows may show SmartScreen/Unknown publisher; macOS builds have an ad-hoc seal but no Developer ID signature or notarization. Read the platform guide and compare the download with `SHA256SUMS.txt`. GitHub's **Source code** archives require a development build.
 
 ### What's new
 
+- **Touchpad in 0.4.5.** Tap the scroll arrows or zoom buttons, or expand the pad for gestures. A wide landscape layout places controls alongside it.
+- **Pair again in 0.4.5.** Scan the QR inside the remote when access expires. Camera frames stay local and the computer still approves access. Real phone testing of these additions is pending.
+
 - **Nuvio Desktop in 0.4.4.** Playback, next episode, contextual intro/recap skipping, subtitles, audio, sources, episodes and picture in picture. Shortcuts checked against official Nuvio Desktop 0.1.37-alpha; real Nuvio playback and phone acceptance remain pending. [Controls and limits](docs/nuvio.md).
-- **Security servicing in 0.4.4.** Bundles .NET 10.0.15 from Microsoft’s 2026-11-10 release; the static browser build uses esbuild instead of Vite’s affected glob dependency graph.
+- **Security servicing in 0.4.5.** Bundles .NET 10.0.16 from Microsoft’s 2026-12-08 release; the static browser build uses esbuild instead of Vite’s affected glob dependency graph.
 
 - **Update notices in 0.4.3.** After a one-time question, the companion asks GitHub once a day whether a newer release exists, accepts it only if it is signed with the project's offline release key, and shows a banner with the release page. On a Windows installer copy, **Download update** fetches and checks the signed installer and **Restart to update** installs it and reopens PC Remote; macOS, Ubuntu and the portable ZIP show the notice only. Nothing is sent about your devices or settings. Versions 0.4.2 and earlier have no update check, so install 0.4.3 by hand once. Restart to update has passed hosted Windows checks but has not yet run on a physical PC. [Design and evidence](AUTO_UPDATE_PLAN.md).
 - **Air pointer, introduced in 0.4.0 and corrected in 0.4.1.** Point with your wrist using the phone's gyroscope. Motion readings stay on the phone; only pointer movement is sent. Flat-grip directions were confirmed on an iPhone; other grips, full permission/lifecycle acceptance and Android remain pending. [How to use Air](docs/setup.md#air-pointer).
 - **macOS network fix in 0.4.2.** Peer-to-peer Wi-Fi record updates no longer revoke the approved LAN. On the developer's installed build, approval survived ten bursts over twelve minutes with a paired iPhone; the user reported continued control and reconnection after auto-lock. Real network changes, sleep and user switches still require approval again. Longer sessions and other Macs remain unverified. [Evidence](docs/release-evidence.md#version-042-publication-and-public-verification-2026-10-15).
-- **Experimental macOS and Ubuntu companions, since 0.3.0.** A shared dashboard, platform-aware controls, explicit network approval and OS-backed credential storage accompany the existing Windows tray app. Packaged builds include .NET 10.0.15. [Compatibility and acceptance](docs/release-readiness.md).
+- **Experimental macOS and Ubuntu companions, since 0.3.0.** A shared dashboard, platform-aware controls, explicit network approval and OS-backed credential storage accompany the existing Windows tray app. Packaged builds include .NET 10.0.16. [Compatibility and acceptance](docs/release-readiness.md).
 
 ## Getting started
 
@@ -165,17 +170,17 @@ python3 scripts/portable.py build
 python3 scripts/portable.py desktop
 ```
 
-Pinned inputs: **.NET SDK 10.0.404**, **Node 24.21.0**, **npm 11.19.0**; TypeScript 7, esbuild 0.28.2 and Avalonia 12.1.4. There is no required `.env`, API key or database. [Development commands, architecture and validation](docs/development.md).
+Pinned inputs: **.NET SDK 10.0.405**, **Node 24.21.0**, **npm 11.19.0**; TypeScript 7, esbuild 0.28.2 and Avalonia 12.1.4. There is no required `.env`, API key or database. [Development commands, architecture and validation](docs/development.md).
 
 <details>
 <summary>Windows packaging outputs</summary>
 
 ```powershell
-./scripts/package.ps1 -Version 0.4.4
+./scripts/package.ps1 -Version 0.4.5
 Get-Content ./artifacts/latest-release.txt
 ```
 
-Creates `PCRemote-0.4.4-win-x64-setup.exe`, `PCRemote-0.4.4-win-x64.zip`, the self-contained `PCRemote-win-x64/` folder and `SHA256SUMS.txt` in a new timestamped directory. Review [release requirements](docs/releases.md#publishing-the-next-version) before distribution. Generated packages and local credentials stay out of Git. Published assets are immutable.
+Creates `PCRemote-0.4.5-win-x64-setup.exe`, `PCRemote-0.4.5-win-x64.zip`, the self-contained `PCRemote-win-x64/` folder and `SHA256SUMS.txt` in a new timestamped directory. Review [release requirements](docs/releases.md#publishing-the-next-version) before distribution. Generated packages and local credentials stay out of Git. Published assets are immutable.
 
 </details>
 
@@ -184,3 +189,12 @@ Coding agents must read [AGENTS.md](AGENTS.md); Claude also reads [CLAUDE.md](CL
 ## License
 
 [MIT](LICENSE). Dependencies retain their own terms; packages include the relevant runtime, library and native notices. See [third-party components and build tools](docs/third-party.md).
+
+<!-- Activate these version-specific download targets after manifest signing and public verification. -->
+[planned-v0.4.5]: https://github.com/maamouribilel/pc-remote/releases/tag/v0.4.5
+[planned-PCRemote-0.4.5-win-x64-setup.exe]: https://github.com/maamouribilel/pc-remote/releases/download/v0.4.5/PCRemote-0.4.5-win-x64-setup.exe
+[planned-PCRemote-0.4.5-win-x64.zip]: https://github.com/maamouribilel/pc-remote/releases/download/v0.4.5/PCRemote-0.4.5-win-x64.zip
+[planned-PCRemote-0.4.5-osx-arm64.zip]: https://github.com/maamouribilel/pc-remote/releases/download/v0.4.5/PCRemote-0.4.5-osx-arm64.zip
+[planned-PCRemote-0.4.5-osx-x64.zip]: https://github.com/maamouribilel/pc-remote/releases/download/v0.4.5/PCRemote-0.4.5-osx-x64.zip
+[planned-PCRemote-0.4.5-linux-x64.tar.gz]: https://github.com/maamouribilel/pc-remote/releases/download/v0.4.5/PCRemote-0.4.5-linux-x64.tar.gz
+[planned-SHA256SUMS.txt]: https://github.com/maamouribilel/pc-remote/releases/download/v0.4.5/SHA256SUMS.txt

@@ -24,9 +24,14 @@
   <main id="remote-content">
     <section id="mouse-controls" class="control-panel disabled" inert role="tabpanel" aria-labelledby="tab-touchpad">
       <h2 class="sr-only">Touchpad</h2>
-      <div class="mode-row"><div id="pointer-mode" class="mode-switch" role="radiogroup" aria-label="Pointer mode"><button id="mode-touch" type="button" role="radio" aria-checked="true" data-mode="touch"><span data-icon="touchpad"></span><span>Touch</span></button><button id="mode-air" type="button" role="radio" aria-checked="false" tabindex="-1" data-mode="air"><span data-icon="air"></span><span>Air</span></button></div><button id="air-settings" class="icon-button" type="button" hidden aria-label="Air pointer settings" aria-haspopup="dialog"><span data-icon="tune"></span></button></div>
+      <div class="mode-row"><div id="pointer-mode" class="mode-switch" role="radiogroup" aria-label="Pointer mode"><button id="mode-touch" type="button" role="radio" aria-checked="true" data-mode="touch"><span data-icon="touchpad"></span><span>Touch</span></button><button id="mode-air" type="button" role="radio" aria-checked="false" tabindex="-1" data-mode="air"><span data-icon="air"></span><span>Air</span></button></div><button id="expand-pad" class="icon-button" type="button" aria-label="Full screen touchpad"><span data-icon="fullscreen"></span></button><button id="air-settings" class="icon-button" type="button" hidden aria-label="Air pointer settings" aria-haspopup="dialog"><span data-icon="tune"></span></button></div>
       <div id="touchpad" class="pointer-pad" aria-label="Touchpad gesture surface"><span id="pad-hint">Move · tap · two-finger scroll</span></div>
+      <button id="exit-pad" class="icon-button" type="button" aria-label="Exit full screen touchpad" hidden><span data-icon="close"></span></button>
       <div id="air-pad" class="pointer-pad" hidden aria-label="Air pointer hold surface" data-state="idle"><span id="air-status" class="air-status">Checking motion sensor…</span><button id="air-enable" type="button" hidden><span data-icon="air"></span><span>Enable motion</span></button><button id="air-use-touch" type="button" hidden>Use Touch</button><span id="air-hint" hidden>Hold to point · tap to click</span></div>
+      <div class="button-row pad-tools">
+        <div><button type="button" data-scroll="up" aria-label="Scroll up"><span data-icon="up"></span></button>Scroll<button type="button" data-scroll="down" aria-label="Scroll down"><span data-icon="down"></span></button></div>
+        <div><button type="button" data-shortcut="zoomOut" aria-label="Zoom out"><span data-icon="minus"></span></button>Zoom<button type="button" data-shortcut="zoomIn" aria-label="Zoom in"><span data-icon="plus"></span></button></div>
+      </div>
       <div class="button-row"><button id="left-click" type="button"><span data-icon="leftClick"></span><span>Left click</span></button><button id="right-click" type="button"><span data-icon="rightClick"></span><span>Right click</span></button></div>
       <div class="button-row compact-row"><button id="double-click" type="button"><span data-icon="doubleClick"></span><span>Double click</span></button><button id="drag" type="button" aria-pressed="false"><span data-icon="drag"></span><span class="button-label">Start drag</span></button></div>
     </section>
@@ -37,7 +42,7 @@
       <div class="modifier-grid"><button data-modifier="Control" aria-pressed="false" type="button">Ctrl</button><button data-modifier="Alt" aria-pressed="false" type="button">Alt</button><button data-modifier="Shift" aria-pressed="false" type="button"><span data-icon="shift"></span><span>Shift</span></button><button data-modifier="Windows" aria-pressed="false" type="button"><span data-icon="windows"></span><span>Win</span></button></div>
       <div class="section-caption"><span>Shortcuts</span><span>Hold to repeat</span></div>
       <div class="key-grid shortcuts"><button data-shortcut="selectAll" type="button"><span data-icon="selectAll"></span><span>Ctrl + A</span></button><button data-shortcut="undo" type="button"><span data-icon="undo"></span><span>Ctrl + Z</span></button></div>
-      <details class="more-shortcuts"><summary>More shortcuts</summary><div class="key-grid"><button data-shortcut="copy" type="button">Ctrl + C</button><button data-shortcut="paste" type="button">Ctrl + V</button><button data-shortcut="switchApp" type="button">Alt + Tab</button></div><p class="description">Ctrl+V uses the PC's existing clipboard.</p></details>
+      <details class="more-shortcuts"><summary>More shortcuts</summary><div class="key-grid"><button data-shortcut="copy" type="button">Ctrl + C</button><button data-shortcut="paste" type="button">Ctrl + V</button><button type="button" data-shortcut="zoomOut">Zoom out</button><button type="button" data-shortcut="zoomIn">Zoom in</button><button data-shortcut="switchApp" type="button">Alt + Tab</button></div><p class="description">Ctrl+V uses the PC's existing clipboard.</p></details>
     </section>
     <section id="navigation-controls" class="control-panel disabled" inert hidden role="tabpanel" aria-labelledby="tab-navigation">
       <h2>Navigation</h2>
@@ -70,7 +75,11 @@
     <p id="error" class="error" role="alert" hidden></p>
     <details id="connection-details" open><summary>Connection &amp; Home Screen setup</summary><section aria-label="Connection">
       <p id="capability-note" class="description" role="status"></p><p id="description" class="description">Pair this browser and approve it on the PC to control it.</p>
-      <form id="pair-form" hidden><label for="pair-link">Pairing link or challenge from the PC</label><input id="pair-link" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required /><label for="device-name">Device name</label><input id="device-name" type="text" maxlength="64" value="My iPhone" autocomplete="off" required /><button id="pair-submit" class="primary" type="submit">Request PC approval</button></form>
+      <form id="pair-form" hidden>
+        <button type="button" id="scan-pair"><span data-icon="scan"></span><span id="scan-label">Scan pairing QR code</span></button>
+        <video id="pair-camera" muted playsinline hidden></video>
+        <p id="scan-status" class="description" role="status"></p>
+        <label for="pair-link">Pairing link or challenge from the PC</label><input id="pair-link" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required /><label for="device-name">Device name</label><input id="device-name" type="text" maxlength="64" value="My phone" autocomplete="off" required /><button id="pair-submit" class="primary" type="submit">Request PC approval</button></form>
       <button id="takeover" class="primary" type="button" hidden>Take over control</button><button id="forget" type="button" hidden>Forget this browser</button>
       <dl><div><dt>Transport</dt><dd id="transport">Checking…</dd></div><div><dt>Round-trip time</dt><dd id="latency">—</dd></div></dl><button id="test" type="button" disabled>Test connection</button>
       <p class="description">On an iPhone or iPad, use Safari's Share → Add to Home Screen, enable Open as Web App if shown, then launch the icon; other browsers offer Add to Home Screen or Install app in their menu. Approve that browser on the PC if prompted. Keep this trusted certificate installed and the PC tray app running on the same private LAN.</p><p class="description">Control suspends when iOS locks or backgrounds the app. Reopen it to reconnect; commands are never replayed.</p>

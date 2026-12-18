@@ -28,7 +28,14 @@ internal static class MouseBrowserFixture
             try { File.Move(path + ".tmp", path, true); }
             catch (Exception e) when (File.Exists(path) && e is IOException or UnauthorizedAccessException) { }
         }
-        Write(metadata, new { challenge = server.Pairing.CurrentChallenge!.Value });
+        var challenge = server.Pairing.CurrentChallenge!.Value;
+        string Image(string origin)
+        {
+            using var data = QRCoder.QRCodeGenerator.GenerateQrCode($"{origin}/#pair={challenge}", QRCoder.QRCodeGenerator.ECCLevel.Q);
+            using var png = new QRCoder.PngByteQRCode(data);
+            return Convert.ToBase64String(png.GetGraphic(6));
+        }
+        Write(metadata, new { challenge, valid = Image("https://localhost:8443"), foreign = Image("https://other.invalid") });
         using var lifetime = new CancellationTokenSource(TimeSpan.FromMinutes(5));
         try
         {

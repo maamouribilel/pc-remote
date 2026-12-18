@@ -1,4 +1,4 @@
-import { type Capabilities, unavailable, labels } from './capabilities';
+import { type Capabilities, unavailable, labels, supports } from './capabilities';
 export function setupKeyboard(send: (type: string, payload: object) => number | false, releaseAll: () => void) {
   const sections = [document.getElementById('keyboard-controls')!, document.getElementById('navigation-controls')!];
   const field = document.getElementById('remote-text') as HTMLTextAreaElement;
@@ -15,7 +15,10 @@ export function setupKeyboard(send: (type: string, payload: object) => number | 
     submit.disabled = !enabled || !capabilities.text || composing || pending !== 0 || field.value.length === 0 || field.value.length > 256;
     field.disabled = !enabled || !capabilities.text || pending !== 0;
     for (const button of document.querySelectorAll<HTMLButtonElement>('[data-key], [data-modifier]')) button.disabled = !enabled || !capabilities.keyboard;
-    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-shortcut]')) button.disabled = !enabled || !capabilities.shortcuts;
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-shortcut]')) {
+      button.disabled = !enabled || !supports(capabilities, 'shortcut', { action: button.dataset.shortcut })
+        || (!capabilities.pointer && !!button.closest('#mouse-controls'));
+    }
   }
   function reset() {
     held.clear(); for (const timer of repeatTimers.values()) clearTimeout(timer); repeatTimers.clear(); render();

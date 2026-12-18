@@ -45,6 +45,7 @@ const icons: Record<string, string> = {
   seekForward: '<path fill="currentColor" stroke="none" d="m22 12-10-8v16zm-10 0L2 4v16z"/>',
   previous: '<path d="M4 4v16"/><path fill="currentColor" stroke="none" d="m6 12 14-8v16z"/>',
   next: '<path d="M20 4v16"/><path d="m4 4 12 8-12 8z"/>',
+  scan: '<path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M3 12h18"/>',
   fullscreen: '<path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/>',
   chevronRight: '<path d="m9 5 7 7-7 7"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
